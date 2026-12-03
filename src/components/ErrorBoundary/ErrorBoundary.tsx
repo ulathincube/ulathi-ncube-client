@@ -16,6 +16,7 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   public static getDerivedErrorFromState(_: Error): State {
+    console.log({ error: _ })
     return { hasError: true }
   }
 
