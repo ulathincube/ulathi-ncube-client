@@ -1,24 +1,51 @@
 import styles from "./FormLogin.module.css"
 import { loginUser } from "../../services/user"
+import { useState } from "react"
 
 function FormLogin() {
+  const [email, setEmail] = useState<string>("")
+  const [password, setPassword] = useState<string>("")
+
+  const onEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(event.target.value)
+  }
+
+  const onPasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(event.target.value)
+  }
+
+  const onFormSubmit = (event: React.SubmitEvent) => {
+    event.preventDefault()
+  }
   return (
     <article className={styles.wrapper}>
       <section className={styles.description}>
         <h3 className={styles.heading}>Admin Auth</h3>
       </section>
-      <form className={styles.form}>
+      <form onSubmit={onFormSubmit} className={styles.form}>
         <div className={styles.group}>
           <label className={styles.label} htmlFor="email">
             Email Address
           </label>
-          <input className={styles.field} type="email" id="email" />
+          <input
+            className={styles.field}
+            type="email"
+            id="email"
+            value={email}
+            onChange={onEmailChange}
+          />
         </div>
         <div className={styles.group}>
           <label className={styles.label} htmlFor="password">
             Password
           </label>
-          <input className={styles.field} type="password" id="password" />
+          <input
+            className={styles.field}
+            type="password"
+            id="password"
+            value={password}
+            onChange={onPasswordChange}
+          />
         </div>
         <div className={`${styles.group} ${styles.action}`}>
           <button className={styles.login}>Login</button>
