@@ -3,12 +3,20 @@ import { loginUser } from "../../services/user"
 import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import useAuthentication from "../../hooks/useAuthentication"
+import useAdmin from "../../hooks/useAdmin"
 
 interface Data {
   token: string
   username: string
   userId: string
 }
+
+interface User {
+  username: string
+  userId: string
+}
+
+type Admin = User | null
 
 interface ResponseObject {
   data: Data
@@ -20,11 +28,17 @@ function FormLogin() {
   const [email, setEmail] = useState<string>("")
   const [password, setPassword] = useState<string>("")
   const { onSetToken } = useAuthentication()
+  const { onSetAdmin } = useAdmin()
 
   const { mutate } = useMutation({
     mutationFn: () => loginUser(email, password),
     onSuccess: (dataObject: ResponseObject) => {
       onSetToken(dataObject.data.token)
+      const user: Admin = {
+        username: dataObject.data.username,
+        userId: dataObject.data.userId,
+      }
+      onSetAdmin(user)
     },
   })
 
