@@ -4,8 +4,14 @@ import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import useAuthentication from "../../hooks/useAuthentication"
 
+interface Data {
+  token: string
+  username: string
+  userId: string
+}
+
 interface ResponseObject {
-  data: string
+  data: Data
   error: Error | null
   message: string
 }
@@ -18,7 +24,7 @@ function FormLogin() {
   const { mutate } = useMutation({
     mutationFn: () => loginUser(email, password),
     onSuccess: (dataObject: ResponseObject) => {
-      onSetToken(dataObject.data)
+      onSetToken(dataObject.data.token)
     },
   })
 

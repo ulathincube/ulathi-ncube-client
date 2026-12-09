@@ -1,7 +1,13 @@
 import api from "../utils/axios"
 
+interface Data {
+  token: string
+  username: string
+  userId: string
+}
+
 interface ResponseObject {
-  data: string
+  data: Data
   error: Error | null
   message: string
 }
