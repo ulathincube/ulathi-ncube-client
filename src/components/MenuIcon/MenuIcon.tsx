@@ -30,8 +30,6 @@ function MenuIcon() {
     return () => {
       hideContainer()
     }
-
-    return () => {}
   }, [showMenu])
 
   const onShowMenu = () => {

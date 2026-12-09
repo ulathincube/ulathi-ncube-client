@@ -1,10 +1,26 @@
 import styles from "./FormLogin.module.css"
 import { loginUser } from "../../services/user"
 import { useState } from "react"
+import { useMutation } from "@tanstack/react-query"
+import useAuthentication from "../../hooks/useAuthentication"
+
+interface ResponseObject {
+  data: string
+  error: Error | null
+  message: string
+}
 
 function FormLogin() {
   const [email, setEmail] = useState<string>("")
   const [password, setPassword] = useState<string>("")
+  const { onSetToken } = useAuthentication()
+
+  const { mutate } = useMutation({
+    mutationFn: () => loginUser(email, password),
+    onSuccess: (dataObject: ResponseObject) => {
+      onSetToken(dataObject.data)
+    },
+  })
 
   const onEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(event.target.value)
@@ -16,6 +32,7 @@ function FormLogin() {
 
   const onFormSubmit = (event: React.SubmitEvent) => {
     event.preventDefault()
+    mutate()
   }
   return (
     <article className={styles.wrapper}>

@@ -10,6 +10,6 @@ export async function loginUser(
   email: string,
   password: string
 ): Promise<ResponseObject> {
-  const response = await api.post("/user/login", { email, password })
+  const response = await api.post("/users/login", { email, password })
   return response.data
 }
