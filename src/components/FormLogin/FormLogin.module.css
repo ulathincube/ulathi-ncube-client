@@ -1,0 +1,54 @@
+.wrapper {
+  flex: 1;
+  min-width: var(--box-size);
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.form,
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  gap: var(--spacing-15);
+}
+
+.group {
+  gap: var(--spacing-5);
+}
+
+.action {
+  margin-top: var(--spacing-20);
+}
+
+.login,
+.field {
+  padding: var(--spacing-10);
+  border-radius: var(--border-radius-5);
+}
+
+.field {
+  border: 2px solid var(--skeleton-color);
+  resize: none;
+}
+
+.field:focus {
+  outline-color: var(--highlight);
+}
+
+.login {
+  border: none;
+  padding: var(--spacing-10) var(--spacing-15);
+  display: flex;
+  gap: var(--spacing-5);
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-light-bold);
+  background-color: var(--action-background);
+  color: var(--action-text-color);
+}
