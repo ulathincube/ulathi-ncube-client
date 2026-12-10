@@ -8,7 +8,7 @@ interface User {
 
 interface Article {
   id: string
-  intro: string
+  slug: string
   title: string
   body: string
   published: boolean
@@ -28,6 +28,7 @@ interface CreateArticleObject {
   title: string
   body: string
   authorId: string
+  slug: string
 }
 
 interface CreateArticleResponse {

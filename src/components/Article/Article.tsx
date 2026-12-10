@@ -9,7 +9,7 @@ interface User {
 
 interface Article {
   id: string
-  intro: string
+  slug: string
   title: string
   body: string
   published: boolean
@@ -27,9 +27,9 @@ function Article({ article }: Props) {
   return (
     <li className={styles.article}>
       <h3 className={styles.title}>{article.title}</h3>
-      <p className={styles.body}>{article.intro}</p>
+      <p className={styles.body}>{article.body}</p>
       <article className={styles.box}>
-        <Link to="/" className={styles.link}>
+        <Link to={`/blog/${article.slug}`} className={styles.link}>
           <span className={styles.wrapper}>
             <svg
               className={styles.icon}

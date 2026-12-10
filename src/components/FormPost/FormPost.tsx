@@ -8,12 +8,13 @@ import useToastMessage from "../../hooks/useToastMessage"
 function FormPost() {
   const [title, setTitle] = useState<string>("")
   const [post, setPost] = useState<string>("")
+  const [slug, setSlug] = useState<string>("")
   const { admin } = useAdmin()
   const { onSetMessage } = useToastMessage()
 
   const { mutate } = useMutation({
     mutationFn: () =>
-      createArticle({ title, body: post, authorId: admin!.userId }),
+      createArticle({ title, body: post, authorId: admin!.userId, slug }),
     onSuccess: () => {
       setTitle("")
       setPost("")
@@ -27,6 +28,10 @@ function FormPost() {
 
   const onPostChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     setPost(event.target.value)
+  }
+
+  const onSlugChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSlug(event.target.value)
   }
 
   const onFormSubmit = (event: React.SubmitEvent) => {
@@ -52,6 +57,19 @@ function FormPost() {
             placeholder="You can start now!"
             value={title}
             onChange={onTitleChange}
+          />
+        </div>
+        <div className={styles.group}>
+          <label className={styles.label} htmlFor="slug">
+            Slug
+          </label>
+          <input
+            type="text"
+            className={styles.field}
+            id="slug"
+            placeholder="you-can-start-now"
+            value={slug}
+            onChange={onSlugChange}
           />
         </div>
         <div className={styles.group}>
