@@ -6,6 +6,7 @@ import Admin from "./pages/Admin"
 import NotFound from "./pages/NotFound"
 import Contact from "./pages/Contact"
 import About from "./pages/About"
+import BlogPost from "./pages/BlogPost"
 import Toast from "./components/Toast"
 import ToastContext from "./store/ToastContext"
 import AdminContext from "./store/AdminContext"
@@ -73,7 +74,8 @@ function App() {
               <Route index element={<Home />} />
               <Route path="about" element={<About />} />
               <Route path="admin" element={<Admin />} />
-              <Route path="blog" element={<Blog />}></Route>
+              <Route path="blog/:slug" element={<BlogPost />} />
+              <Route path="blog" element={<Blog />} />
               <Route path="contact" element={<Contact />} />
               <Route path="portfolio" element={<Portfolio />} />
               <Route path="*" element={<NotFound />} />
