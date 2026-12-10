@@ -24,6 +24,12 @@ interface Response {
   message: string
 }
 
+interface GetArticleResponse {
+  data: Article
+  error: null | Error
+  message: string
+}
+
 interface CreateArticleObject {
   title: string
   body: string
@@ -46,5 +52,12 @@ export async function createArticle(
   article: CreateArticleObject
 ): Promise<CreateArticleResponse> {
   const response = await api.post("/articles", article)
+  return response.data
+}
+
+export async function getArticleBySlug(
+  slug: string
+): Promise<GetArticleResponse> {
+  const response = await api.get(`/articles/slug/${slug}`)
   return response.data
 }
