@@ -73,7 +73,7 @@ function App() {
               <Route index element={<Home />} />
               <Route path="about" element={<About />} />
               <Route path="admin" element={<Admin />} />
-              <Route path="blog" element={<Blog />} />
+              <Route path="blog" element={<Blog />}></Route>
               <Route path="contact" element={<Contact />} />
               <Route path="portfolio" element={<Portfolio />} />
               <Route path="*" element={<NotFound />} />
