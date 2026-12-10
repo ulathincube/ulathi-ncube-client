@@ -30,11 +30,18 @@ function App() {
     setToken(newToken)
   }
 
+  const onSetAdmin = (newAdmin: Admin) => {
+    setAdmin(newAdmin)
+  }
+
   useEffect(() => {
     const runEffect = () => {
       const token = window.localStorage.getItem("token")
-      if (!token) return
+      const adminObjectJSON = window.localStorage.getItem("user")
+      if (!token || !adminObjectJSON) return
       onSetToken(token)
+      const adminObject = JSON.parse(adminObjectJSON)
+      onSetAdmin(adminObject)
     }
     runEffect()
   }, [])
@@ -43,16 +50,17 @@ function App() {
     window.localStorage.setItem("token", token)
   }, [token])
 
+  useEffect(() => {
+    const adminObjectJSON = JSON.stringify(admin)
+    window.localStorage.setItem("user", adminObjectJSON)
+  }, [admin])
+
   const onSetMessage = (newMessage: string) => {
     setToastMessage(newMessage)
     // clear it after TIMEOUT seconds.
     setTimeout(() => {
       setToastMessage("")
     }, TIMEOUT)
-  }
-
-  const onSetAdmin = (newAdmin: Admin) => {
-    setAdmin(newAdmin)
   }
 
   return (

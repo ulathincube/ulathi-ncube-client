@@ -24,7 +24,26 @@ interface Response {
   message: string
 }
 
+interface CreateArticleObject {
+  title: string
+  body: string
+  authorId: string
+}
+
+interface CreateArticleResponse {
+  data: string
+  error: null | Error
+  message: string
+}
+
 export async function getAllArticles(): Promise<Response> {
   const response = await api.get("/articles")
+  return response.data
+}
+
+export async function createArticle(
+  article: CreateArticleObject
+): Promise<CreateArticleResponse> {
+  const response = await api.post("/articles", article)
   return response.data
 }
